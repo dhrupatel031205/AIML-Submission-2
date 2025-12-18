@@ -1,0 +1,99 @@
+# SEMRAG Configuration for AmbedkarGPT
+
+# Semantic Chunking Parameters
+chunking:
+  # Cosine similarity threshold for semantic grouping (0-1, lower = more similar)
+  similarity_threshold: 0.3
+  
+  # Buffer size for contextual merging (number of adjacent sentences)
+  buffer_size: 2
+  
+  # Maximum tokens per chunk
+  max_tokens: 1024
+  
+  # Token size for overlapping sub-chunks
+  sub_chunk_tokens: 128
+  
+  # Embedding model
+  embedding_model: "all-MiniLM-L6-v2"
+
+# Knowledge Graph Parameters
+graph:
+  # Entity extraction model
+  spacy_model: "en_core_web_sm"
+  
+  # Community detection algorithm (louvain or leiden)
+  community_algorithm: "leiden"
+  
+  # Minimum entity frequency to include in graph
+  min_entity_frequency: 2
+  
+  # Similarity threshold for entity relationships
+  entity_similarity_threshold: 0.7
+
+# Retrieval Parameters
+retrieval:
+  # Local search parameters (Equation 4)
+  local:
+    # Entity similarity threshold τ_e
+    entity_threshold: 0.5
+    
+    # Document similarity threshold τ_d
+    document_threshold: 0.4
+    
+    # Top-K results to retrieve
+    top_k: 5
+  
+  # Global search parameters (Equation 5)
+  global:
+    # Top-K communities to retrieve
+    top_k_communities: 3
+    
+    # Top-K points within communities
+    top_k_points: 5
+
+# LLM Parameters
+llm:
+  # Local LLM model (requires Ollama)
+  model: "llama3:8b"  # or "mistral:7b"
+  
+  # Ollama server URL
+  ollama_url: "http://localhost:11434"
+  
+  # Generation parameters
+  temperature: 0.7
+  max_tokens: 512
+  top_p: 0.9
+  
+  # Context window size
+  context_window: 4096
+
+# Data Processing
+data:
+  # Input PDF file
+  pdf_path: "data/Ambedkar_book.pdf"
+  
+  # Processed data directory
+  processed_dir: "data/processed"
+  
+  # Chunk file
+  chunks_file: "chunks.json"
+  
+  # Knowledge graph file
+  graph_file: "knowledge_graph.pkl"
+
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/ambedkargpt.log"
+  
+# Performance
+performance:
+  # Batch size for embedding computation
+  embedding_batch_size: 32
+  
+  # Number of workers for parallel processing
+  num_workers: 4
+  
+  # Cache embeddings
+  cache_embeddings: true
